@@ -2,6 +2,27 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/oktober-2026-flest-nye-biler-pa-over-30-ar-kinesiske-merker.html",
+      "title": "Flest nye biler i en oktober på over 30 år – mer enn én av fem er kinesisk",
+      "ingress": "Ifølge OFV ble det registrert flere nye biler i oktober 2026 enn i noen oktobermåned på over 30 år. Mer enn én av fem nye biler var kinesisk. Vi ser på hva det kan bety for deg som vurderer elbil.",
+      "category": "Nyheter",
+      "date": "2026-11-30",
+      "time": "17:24",
+      "ai": true,
+      "image_query": "BYD Atto 3 Norway",
+      "image": {
+        "src": "/img/news/byd-atto-3-norway.jpg",
+        "width": 1400,
+        "height": 934,
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6495.jpg",
+        "title": "BYD Atto 3 1X7A6495.jpg"
+      }
+    },
+    {
+      "lang": "nb",
       "url": "/moms-pa-elbil-trappes-ned-slik-er-planen-fram-mot-2028.html",
       "title": "Momsfritaket for elbil trappes ned: Dette sier planen fram mot 2028",
       "ingress": "Det betales ikke mva. av hele prisen på nye elbiler i dag, men grensen er senket gradvis. Her er hva budsjettforliket for 2026 sa om 2027 og 2028 – og hva det betyr for deg som vurderer elbil.",
