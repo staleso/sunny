@@ -240,7 +240,7 @@ function hubPage() {
 function updateSitemap(urls) {
     const p = path.join(ROOT, 'sitemap.xml');
     let s = fs.readFileSync(p, 'utf8');
-    s = s.replace(/\s*<url>\s*<loc>https:\/\/elbilvalg\.no\/elbiler?\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
+    s = s.replace(/\s*<url>\s*<loc>https:\/\/elbilvalg\.no\/elbil(?:er)?\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
     const entries = urls.map(u => `  <url>\n    <loc>https://elbilvalg.no${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${u.startsWith('/elbiler') ? '0.8' : '0.6'}</priority>\n  </url>`).join('\n');
     s = s.replace('</urlset>', `${entries}\n</urlset>`);
     fs.writeFileSync(p, s);
