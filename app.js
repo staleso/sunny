@@ -2124,7 +2124,7 @@ function sendFeedback() {
     closeFeedback();
 }
 
-document.getElementById("feedback-modal").addEventListener("click", function(e) {
+document.getElementById("feedback-modal")?.addEventListener("click", function(e) {
     if (e.target === this) closeFeedback();
 });
 
@@ -2180,6 +2180,7 @@ function clearCompare() {
 
 // ========== Global Update ==========
 function updateUI() {
+    if (!document.getElementById("car-list")) return; // bare på bilsiden
     renderBrowse();
     renderCompare();
     renderCompareBar();
@@ -2187,6 +2188,7 @@ function updateUI() {
 
 // ========== Init ==========
 document.addEventListener("DOMContentLoaded", () => {
+    if (!document.getElementById("car-list")) return; // bare på bilsiden
     // Tab switching
     document.querySelectorAll(".tab").forEach(tab => {
         tab.addEventListener("click", () => switchTab(tab.dataset.tab));
@@ -2211,6 +2213,9 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         window.addEventListener("scroll", onScroll, { passive: true });
     }
+
+    // Resten gjelder bare bilsiden (sammenligningen).
+    if (!document.getElementById("search-input")) return;
 
     // Search & filter (search is debounced so typing doesn't rebuild DOM on every keystroke)
     function resetPageAndRender() { browsePage = 1; renderBrowse(); }
