@@ -970,6 +970,132 @@ var COUNTRY_FLAGS = {
 function getCarCountry(car) { return BRAND_COUNTRY[car.make] || ""; }
 function getCarCountryFlag(car) { var c = getCarCountry(car); return (COUNTRY_FLAGS[c] || "") + " " + c; }
 
+// ========== Produksjonsland ==========
+// Hvor modellen produseres for det europeiske markedet (kan variere med versjon og år).
+// Mangler en modell her, vises «Not specified» – vi fyller bare inn det vi er trygge på.
+var PRODUCTION_COUNTRY = {
+    1: ["DE"],
+    2: ["CN"],
+    72: ["HU"],
+    73: ["HU"],
+    74: ["HU"],
+    100: ["DE"],
+    3: ["DE"],
+    4: ["DE"],
+    5: ["DE"],
+    6: ["DE"],
+    71: ["DE"],
+    7: ["DE"],
+    8: ["DE"],
+    9: ["DE"],
+    10: ["DE"],
+    11: ["DE"],
+    12: ["BE"],
+    13: ["DE"],
+    14: ["DE"],
+    15: ["DE"],
+    16: ["HU"],
+    17: ["DE"],
+    75: ["DE"],
+    18: ["DE"],
+    19: ["US"],
+    20: ["DE"],
+    21: ["US"],
+    22: ["DE"],
+    23: ["DE"],
+    24: ["DE"],
+    78: ["DE"],
+    79: ["DE"],
+    80: ["DE"],
+    81: ["DE"],
+    82: ["DE"],
+    25: ["DE"],
+    26: ["DE"],
+    76: ["SK"],
+    101: ["SK"],
+    77: ["SK"],
+    27: ["CN"],
+    28: ["CN"],
+    29: ["DE", "CN"],
+    30: ["DE", "CN"],
+    31: ["US"],
+    32: ["US"],
+    33: ["DE"],
+    34: ["DE"],
+    35: ["DE"],
+    36: ["DE"],
+    37: ["DE"],
+    38: ["BE", "CN"],
+    39: ["BE", "CN"],
+    40: ["BE"],
+    41: ["BE"],
+    42: ["US"],
+    43: ["CZ"],
+    44: ["KR"],
+    45: ["KR"],
+    46: ["KR"],
+    47: ["KR"],
+    48: ["KR"],
+    49: ["CZ"],
+    50: ["CZ"],
+    51: ["CN"],
+    52: ["CN", "US"],
+    53: ["CN"],
+    54: ["CN"],
+    55: ["CN"],
+    56: ["CN"],
+    57: ["JP"],
+    58: ["MX"],
+    59: ["DE"],
+    60: ["CN"],
+    61: ["CN"],
+    62: ["CN"],
+    63: ["CN"],
+    64: ["CN"],
+    65: ["DE"],
+    66: ["CN"],
+    67: ["FR"],
+    68: ["FR"],
+    69: ["CN"],
+    70: ["CN"],
+    83: ["GB"],
+    84: ["DE"],
+    85: ["AT"],
+    86: ["DE"],
+    87: ["CN"],
+    88: ["KR"],
+    89: ["BE"],
+    90: ["CN"],
+    91: ["FR"],
+    92: ["US"],
+    93: ["KR"],
+    94: ["DE"],
+    95: ["FR"],
+    96: ["IT"],
+    97: ["BE"],
+    98: ["MX"],
+    99: ["ES"],
+    102: ["IN"],
+    103: ["CN"],
+    104: ["CN"],
+    105: ["KR"],
+    106: ["CZ"],
+    107: ["CN"],
+    108: ["CN"],
+    109: ["SK"],
+    110: ["CN"],
+    111: ["CN"],
+    113: ["SE"]
+};
+var PRODUCTION_NAMES = { DE: "Germany", CN: "China", HU: "Hungary", BE: "Belgium", US: "USA", SK: "Slovakia", CZ: "Czech Republic", KR: "South Korea", JP: "Japan", MX: "Mexico", FR: "France", GB: "United Kingdom", AT: "Austria", IT: "Italy", ES: "Spain", IN: "India", SE: "Sweden" };
+var PRODUCTION_FLAGS = { DE: "🇩🇪", CN: "🇨🇳", HU: "🇭🇺", BE: "🇧🇪", US: "🇺🇸", SK: "🇸🇰", CZ: "🇨🇿", KR: "🇰🇷", JP: "🇯🇵", MX: "🇲🇽", FR: "🇫🇷", GB: "🇬🇧", AT: "🇦🇹", IT: "🇮🇹", ES: "🇪🇸", IN: "🇮🇳", SE: "🇸🇪" };
+function getProductionCountries(car) { return (PRODUCTION_COUNTRY[car.id] || []).map(c => PRODUCTION_NAMES[c]); }
+function getProductionLabel(car, withFlag) {
+    const codes = PRODUCTION_COUNTRY[car.id] || [];
+    if (!codes.length) return "Not specified";
+    return codes.map(c => (withFlag ? PRODUCTION_FLAGS[c] + " " : "") + PRODUCTION_NAMES[c]).join(" / ");
+}
+
 // ========== EV-spec estimates ==========
 // Estimated DC max charging (kW) based on make/model patterns.
 // These are approximations — use car.chargeSpeed field for precise override.
@@ -1862,6 +1988,7 @@ function renderCompare() {
             { label: "Trunk", key: "trunk", format: v => v ? v + " L" : "—", best: "high" },
             { label: "Segment", key: "segment", format: v => v, best: null },
             { label: "Year", key: "year", format: v => v, best: null },
+            { label: "Made in", key: "_production", format: v => v, best: null },
         ]},
         { title: "Dimensions", specs: [
             { label: "Length", key: "length", format: v => v ? (v / 1000).toFixed(2) + " m" : "—", best: null },
@@ -1919,6 +2046,8 @@ function renderCompare() {
             let values;
             if (spec.key === "_consumption") {
                 values = cars.map(c => parseFloat((c.kwh / c.range * 100).toFixed(1)));
+            } else if (spec.key === "_production") {
+                values = cars.map(c => getProductionLabel(c, true));
             } else {
                 values = cars.map(c => c[spec.key]);
             }

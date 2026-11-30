@@ -166,6 +166,7 @@
             <select id="f-band" aria-label="All price bands"><option value="">All price bands</option></select>
             <select id="f-drive" aria-label="All drives"><option value="">All drives</option><option value="AWD">AWD</option><option value="RWD">RWD</option><option value="FWD">FWD</option></select>
             <select id="f-seats" aria-label="All seats"><option value="">All seats</option><option value="5">5+ seats</option><option value="7">7+ seats</option></select>
+            <select id="f-prod" aria-label="All production countries"><option value="">All production countries</option></select>
             <label class="f-check"><input type="checkbox" id="f-new"> New only</label>
             <button type="button" id="f-reset" class="f-reset" hidden>Reset</button>
         </div>
@@ -199,7 +200,8 @@
         const columns = [
             { key: "make", label: "Make", cls: "col-make" },
             { key: "model", label: "Model" },
-            { key: "country", label: "Country", format: function(v, car) { return car ? getCarCountryFlag(car) : "—"; } },
+            { key: "country", label: "Brand country", format: function(v, car) { return car ? getCarCountryFlag(car) : "—"; } },
+            { key: "production", label: "Made in", format: function(v, car) { return car ? getProductionLabel(car, true) : "—"; } },
             { key: "year", label: "Year", cls: "col-num" },
             { key: "price", label: "Price band", cls: "col-price", format: v => v ? formatPrice(v) : "—" },
             { key: "type", label: "Type" },
@@ -252,13 +254,13 @@
             if (searchTerm) {
                 const q = searchTerm.toLowerCase();
                 cars = cars.filter(c =>
-                    (c.make + " " + c.model + " " + c.segment + " " + c.type + " " + c.drivetrain + " " + getCarCountry(c))
+                    (c.make + " " + c.model + " " + c.segment + " " + c.type + " " + c.drivetrain + " " + getCarCountry(c) + " " + getProductionLabel(c))
                         .toLowerCase().includes(q)
                 );
             }
             cars.sort((a, b) => {
-                let va = sortKey === "country" ? getCarCountry(a) : a[sortKey];
-                let vb = sortKey === "country" ? getCarCountry(b) : b[sortKey];
+                let va = sortKey === "country" ? getCarCountry(a) : sortKey === "production" ? getProductionLabel(a) : a[sortKey];
+                let vb = sortKey === "country" ? getCarCountry(b) : sortKey === "production" ? getProductionLabel(b) : b[sortKey];
                 if (va == null) va = "";
                 if (vb == null) vb = "";
                 if (typeof va === "string") {
@@ -286,6 +288,8 @@
         const F = id => document.getElementById(id);
         const makes = [...new Set(CARS.map(c => c.make))].sort((a, b) => a.localeCompare(b, "nb"));
         F("f-make").insertAdjacentHTML("beforeend", makes.map(m => `<option value="${m}">${m}</option>`).join(""));
+        const prods = [...new Set(CARS.flatMap(c => getProductionCountries(c)))].sort((a, b) => a.localeCompare(b, "nb"));
+        F("f-prod").insertAdjacentHTML("beforeend", prods.map(p => `<option value="${p}">${p}</option>`).join(""));
         F("f-band").insertAdjacentHTML("beforeend", PRICE_BANDS.map(b => `<option value="${b.id}">${b.label}</option>`).join(""));
         function passesFilters(c) {
             if (F("f-make").value && c.make !== F("f-make").value) return false;
@@ -293,11 +297,12 @@
             if (F("f-band").value && (c.year < 2025 || getPriceBand(c).id !== F("f-band").value)) return false;
             if (F("f-drive").value && c.drivetrain !== F("f-drive").value) return false;
             if (F("f-seats").value && c.seats < Number(F("f-seats").value)) return false;
+            if (F("f-prod").value && !getProductionCountries(c).includes(F("f-prod").value)) return false;
             if (F("f-new").checked && c.year < 2025) return false;
             return true;
         }
         function anyFilter() {
-            return ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats"].some(id => F(id).value) || F("f-new").checked;
+            return ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats", "f-prod"].some(id => F(id).value) || F("f-new").checked;
         }
         function onFilter() {
             searchTerm = F("search").value;
@@ -308,7 +313,7 @@
         F("search").addEventListener("input", onFilter);
         document.querySelectorAll(".filter-strip select, #f-new").forEach(el => el.addEventListener("change", onFilter));
         F("f-reset").addEventListener("click", () => {
-            ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats"].forEach(id => F(id).value = "");
+            ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats", "f-prod"].forEach(id => F(id).value = "");
             F("f-new").checked = false;
             onFilter();
         });

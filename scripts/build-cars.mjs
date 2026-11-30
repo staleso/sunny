@@ -19,7 +19,7 @@ export function loadCarData() {
         src.slice(0, src.indexOf('const state = {')),
         cut('const PRICE_BANDS = [', 'var selectedBand'),
         cut('function carSlug(car) {', 'function getCachedCarImage'),
-        'this.out = { CARS, PRICE_BANDS, getPriceBand, carSlug, getChargeSpeed, getChargeTime10to80, getWinterRange, getCarDescription, getCarCountry, BRAND_SOURCES };',
+        'this.out = { CARS, PRICE_BANDS, getPriceBand, carSlug, getChargeSpeed, getChargeTime10to80, getWinterRange, getCarDescription, getCarCountry, BRAND_SOURCES, getProductionLabel };',
     ].join('\n');
     const ctx = { window: {}, document: undefined };
     vm.runInNewContext(code, ctx);
@@ -71,6 +71,7 @@ function specGroups(car) {
         ['Om modellen', [
             ['Karosseri', TYPE_NB[car.type] || car.type],
             ['Segment', car.segment],
+            ['Produsert i', D.getProductionLabel(car)],
             ['Merkets land', D.getCarCountry(car) || '–'],
             ['Årsmodell', String(car.year)],
         ]],
@@ -126,7 +127,7 @@ function carPage(car) {
                 <div class="spec-groups">
                 ${specGroups(car)}
                 </div>
-                <p class="spec-note">≈ = vårt eget anslag. Øvrige tall er produsentens eller importørens oppgitte verdier. Utstyrsnivå, hjul og temperatur påvirker tallene.</p>
+                <p class="spec-note">≈ = vårt eget anslag. Øvrige tall er produsentens eller importørens oppgitte verdier. Produksjonsland gjelder biler til det europeiske markedet og kan variere mellom versjoner og årsmodeller. Utstyrsnivå, hjul og temperatur påvirker tallene.</p>
             </section>
 
             ${cleanDesc ? `<section>
