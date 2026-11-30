@@ -24,7 +24,21 @@
     <link rel="stylesheet" href="/news.css?v=20261121">
     <style>
         html { overflow-x: auto; overflow-y: scroll; }
-        .search-row, .table-wrapper, .count-row { padding-left: 16px; padding-right: 16px; }
+        .table-wrapper, .count-row { padding-left: 16px; padding-right: 16px; }
+        .filter-strip { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 8px 16px 2px; }
+        .filter-strip::-webkit-scrollbar { display: none; }
+        .filter-strip input[type=search], .filter-strip select, .f-check, .f-reset {
+            flex: none; height: 32px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+            border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1; padding: 0 12px; outline: none; }
+        .filter-strip input[type=search] { width: 170px; }
+        .filter-strip select { appearance: none; -webkit-appearance: none; padding-right: 26px; cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+            background-position: right 13px center, right 9px center; background-size: 4px 4px; background-repeat: no-repeat; }
+        .filter-strip select.is-set { border-color: var(--accent); color: var(--accent); }
+        .filter-strip input:focus, .filter-strip select:focus { border-color: var(--accent); }
+        .f-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+        .f-check input { margin: 0; accent-color: var(--accent); }
+        .f-reset { cursor: pointer; background: var(--text); color: var(--bg); border-color: var(--text); }
 
         .search-row {
             max-width: 1400px;
@@ -145,13 +159,20 @@
             <a href="/en/calculator.html" class="tab tab-link">Calc</a>
             <a href="/en/table.html" class="tab tab-link" style="color:var(--accent);background:rgba(37,99,235,0.08);">Table</a>
         </nav>
+        <div class="filter-strip" role="search" aria-label="Filters">
+            <input type="search" id="search" placeholder="Search make or model…" autocomplete="off">
+            <select id="f-make" aria-label="All brands"><option value="">All brands</option></select>
+            <select id="f-type" aria-label="All types"><option value="">All types</option><option value="suv">SUV</option><option value="sedan">Sedan</option><option value="hatchback">Hatchback</option><option value="wagon">Estate</option><option value="van">MPV</option></select>
+            <select id="f-band" aria-label="All price bands"><option value="">All price bands</option></select>
+            <select id="f-drive" aria-label="All drives"><option value="">All drives</option><option value="AWD">AWD</option><option value="RWD">RWD</option><option value="FWD">FWD</option></select>
+            <select id="f-seats" aria-label="All seats"><option value="">All seats</option><option value="5">5+ seats</option><option value="7">7+ seats</option></select>
+            <label class="f-check"><input type="checkbox" id="f-new"> New only</label>
+            <button type="button" id="f-reset" class="f-reset" hidden>Reset</button>
+        </div>
     </div>
     <script>
     function toggleTheme(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);localStorage.setItem('theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#16161e':'#f8f8fa';}
     </script>
-    <div class="search-row">
-        <input type="text" id="search" placeholder="Search by make, model..." autocomplete="off">
-    </div>
     <div class="table-wrapper">
         <table id="car-table">
             <thead>
@@ -164,7 +185,7 @@
 
     <noscript>
         <div style="max-width:1400px;margin:24px auto;padding:0 16px;">
-            <h1>All electric cars in Norway – complete table</h1>
+            <h1>Electric cars in Norway – key figures table</h1>
             <p>This page shows a sortable, filterable table of all electric cars for sale in Norway. Compare price, range (WLTP), horsepower, battery capacity (kWh), trunk space, dimensions, weight and ground clearance for over 100 EV models.</p>
             <p>Brands include Tesla, BMW, Mercedes, Volkswagen, Audi, Volvo, Hyundai, Kia, Toyota, Porsche, Polestar, NIO, BYD, Xpeng, Skoda, Renault, Peugeot, Citroën, Ford, Honda, Mazda, Lexus, Hongqi, Lotus and Voyah.</p>
             <p>Please enable JavaScript to use the interactive table with search and sorting.</p>
@@ -227,7 +248,7 @@
         }
 
         function getFilteredSorted() {
-            let cars = [...CARS];
+            let cars = CARS.filter(passesFilters);
             if (searchTerm) {
                 const q = searchTerm.toLowerCase();
                 cars = cars.filter(c =>
@@ -258,12 +279,38 @@
                     return `<td class="${col.cls || ''}">${display}</td>`;
                 }).join("") + "</tr>";
             }).join("");
-            document.getElementById("count-row").textContent = cars.length + " cars";
+            document.getElementById("count-row").textContent = cars.length === CARS.length ? cars.length + " cars" : cars.length + " of " + CARS.length + " cars";
         }
 
-        document.getElementById("search").addEventListener("input", e => {
-            searchTerm = e.target.value;
+        // ---- Filtre ----
+        const F = id => document.getElementById(id);
+        const makes = [...new Set(CARS.map(c => c.make))].sort((a, b) => a.localeCompare(b, "nb"));
+        F("f-make").insertAdjacentHTML("beforeend", makes.map(m => `<option value="${m}">${m}</option>`).join(""));
+        F("f-band").insertAdjacentHTML("beforeend", PRICE_BANDS.map(b => `<option value="${b.id}">${b.label}</option>`).join(""));
+        function passesFilters(c) {
+            if (F("f-make").value && c.make !== F("f-make").value) return false;
+            if (F("f-type").value && c.type !== F("f-type").value) return false;
+            if (F("f-band").value && (c.year < 2025 || getPriceBand(c).id !== F("f-band").value)) return false;
+            if (F("f-drive").value && c.drivetrain !== F("f-drive").value) return false;
+            if (F("f-seats").value && c.seats < Number(F("f-seats").value)) return false;
+            if (F("f-new").checked && c.year < 2025) return false;
+            return true;
+        }
+        function anyFilter() {
+            return ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats"].some(id => F(id).value) || F("f-new").checked;
+        }
+        function onFilter() {
+            searchTerm = F("search").value;
+            document.querySelectorAll(".filter-strip select").forEach(el => el.classList.toggle("is-set", !!el.value));
+            F("f-reset").hidden = !anyFilter();
             renderRows();
+        }
+        F("search").addEventListener("input", onFilter);
+        document.querySelectorAll(".filter-strip select, #f-new").forEach(el => el.addEventListener("change", onFilter));
+        F("f-reset").addEventListener("click", () => {
+            ["search", "f-make", "f-type", "f-band", "f-drive", "f-seats"].forEach(id => F(id).value = "");
+            F("f-new").checked = false;
+            onFilter();
         });
 
         buildHead();
