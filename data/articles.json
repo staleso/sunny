@@ -2,6 +2,27 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/elbilandel-eu-oktober-2026-30-prosent.html",
+      "title": "Nesten tre av ti nye biler i EU var elbiler i oktober – Norge ligger langt foran",
+      "ingress": "I oktober var 29,8 prosent av nye personbiler i EU rene elbiler, ifølge tall gjengitt av Bilnytt. Antallet økte 61,4 prosent fra året før, mens hele bilmarkedet vokste 2,6 prosent.",
+      "category": "Nyheter",
+      "date": "2026-12-01",
+      "time": "03:59",
+      "ai": true,
+      "image_query": "Electric car charging Europe",
+      "image": {
+        "src": "/img/news/electric-car-charging-europe.jpg",
+        "width": 1400,
+        "height": 1049,
+        "author": "之乎",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:E-Car_Plug_GB20234.2-2015.jpg",
+        "title": "E-Car Plug GB20234.2-2015.jpg"
+      }
+    },
+    {
+      "lang": "nb",
       "url": "/oktober-2026-flest-nye-biler-pa-over-30-ar-kinesiske-merker.html",
       "title": "Flest nye biler i en oktober på over 30 år – mer enn én av fem er kinesisk",
       "ingress": "Ifølge OFV ble det registrert flere nye biler i oktober 2026 enn i noen oktobermåned på over 30 år. Mer enn én av fem nye biler var kinesisk. Vi ser på hva det kan bety for deg som vurderer elbil.",
