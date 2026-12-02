@@ -2,6 +2,27 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/novemberrekord-nybilsalget-desember-avgjor-arsrekord.html",
+      "title": "Novemberrekord for nye biler – nå gjenstår desember for å slå fjorårets årsrekord",
+      "ingress": "OFV melder om 20 669 nye personbiler i november, flest i en novembermåned. Elbilandelen var 97,71 prosent, og desember avgjør om 2026 blir nytt rekordår.",
+      "category": "Bilsalg",
+      "date": "2026-12-02",
+      "time": "00:18",
+      "ai": true,
+      "image_query": "Tesla Model Y Norway",
+      "image": {
+        "src": "/img/news/tesla-model-y-norway.jpg",
+        "width": 1400,
+        "height": 933,
+        "author": "Andrzej Otrębski",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sandvika_Tesla_Model_Y.jpg",
+        "title": "Sandvika Tesla Model Y.jpg"
+      }
+    },
+    {
+      "lang": "nb",
       "url": "/elbilandel-eu-oktober-2026-30-prosent.html",
       "title": "Nesten tre av ti nye biler i EU var elbiler i oktober – Norge ligger langt foran",
       "ingress": "I oktober var 29,8 prosent av nye personbiler i EU rene elbiler, ifølge tall gjengitt av Bilnytt. Antallet økte 61,4 prosent fra året før, mens hele bilmarkedet vokste 2,6 prosent.",
