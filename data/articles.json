@@ -2,6 +2,27 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/elbilforeningen-utfordrer-undersokelse-om-at-flere-elbileiere-angrer.html",
+      "title": "Elbilforeningen utfordrer undersøkelse om at flere elbileiere angrer",
+      "ingress": "Norsk elbilforening setter egne tall mot en undersøkelse som tyder på at flere elbileiere angrer. Foreningen viser til sin GEVA-undersøkelse, der 94 prosent sier at de ville valgt elbil igjen.",
+      "category": "Nyheter",
+      "date": "2026-12-03",
+      "time": "05:34",
+      "ai": true,
+      "image_query": "Norwegian electric car owner",
+      "image": {
+        "src": "/img/news/norwegian-electric-car-owner.jpg",
+        "width": 1400,
+        "height": 933,
+        "author": "Thomas Dahlstrøm Nielsen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bast%C3%B8_Electric_(ship,_2020)_arriving_in_Horten.jpg",
+        "title": "Bastø Electric (ship, 2020) arriving in Horten.jpg"
+      }
+    },
+    {
+      "lang": "nb",
       "url": "/novemberrekord-nybilsalget-desember-avgjor-arsrekord.html",
       "title": "Novemberrekord for nye biler – nå gjenstår desember for å slå fjorårets årsrekord",
       "ingress": "OFV melder om 20 669 nye personbiler i november, flest i en novembermåned. Elbilandelen var 97,71 prosent, og desember avgjør om 2026 blir nytt rekordår.",
