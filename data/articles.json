@@ -2,6 +2,27 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/vinterlading-elbil-hva-du-bor-vite.html",
+      "title": "Vinterlading av elbil: Slik kan du forberede deg på kulden",
+      "ingress": "Når temperaturen faller, påvirker kulden både rekkevidde og lading. Her er hva en elbilkjøper bør ta hensyn til før vinteren, og hvorfor produsentenes tall bare er en pekepinn.",
+      "category": "Guide",
+      "date": "2026-12-04",
+      "time": "06:19",
+      "ai": true,
+      "image_query": "Electric car charging snow",
+      "image": {
+        "src": "/img/news/electric-car-charging-snow.jpg",
+        "width": 1400,
+        "height": 1054,
+        "author": "shikari",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:EV_chargers_at_Cleveland_Way_car_park_in_Helmsley_-_geograph.org.uk_-_7960122.jpg",
+        "title": "EV chargers at Cleveland Way car park in Helmsley - geograph.org.uk - 7960122.jpg"
+      }
+    },
+    {
+      "lang": "nb",
       "url": "/elbilforeningen-utfordrer-undersokelse-om-at-flere-elbileiere-angrer.html",
       "title": "Elbilforeningen utfordrer undersøkelse om at flere elbileiere angrer",
       "ingress": "Norsk elbilforening setter egne tall mot en undersøkelse som tyder på at flere elbileiere angrer. Foreningen viser til sin GEVA-undersøkelse, der 94 prosent sier at de ville valgt elbil igjen.",
