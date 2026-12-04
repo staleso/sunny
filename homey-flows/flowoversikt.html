@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Flowoversikt Skøyen og Hafjell</title>
+<style>
+@page { size: A4; margin: 9mm 9mm 8mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 7.4pt/1.28 "Helvetica Neue", Arial, sans-serif; color: #15191e; }
+h1 { font-size: 15pt; margin: 0; letter-spacing: -.01em; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #15191e; padding-bottom: 3px; margin-bottom: 5px; }
+.top p { margin: 0; color: #555; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+h2 { font-size: 10.5pt; margin: 0 0 3px; padding: 2px 6px; color: #fff; border-radius: 3px; }
+.sk h2 { background: #1f5f8b; }
+.hf h2 { background: #2f7a4c; }
+h3 { font-size: 7.8pt; margin: 5px 0 1px; text-transform: none; border-bottom: .6px solid #bbb; padding-bottom: 1px; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { padding: .4px 0 .4px 9px; position: relative; }
+li::before { content: "·"; position: absolute; left: 2px; color: #888; }
+.t { display: inline-block; min-width: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chain { margin: 2px 0 1px; padding: 3px 5px; background: #f1f4f7; border-left: 2.5px solid #1f5f8b; border-radius: 2px; }
+.hf .chain { background: #f0f6f2; border-left-color: #2f7a4c; }
+.chain b { font-weight: 700; }
+.arr { color: #888; padding: 0 2px; }
+.var { background: #fff3c4; border: .6px solid #d9b84a; border-radius: 2px; padding: 0 2px; white-space: nowrap; }
+.src { background: #e6e9ee; border-radius: 2px; padding: 0 2px; white-space: nowrap; }
+.m { color: #777; }
+.foot { margin-top: 5px; border-top: .8px solid #bbb; padding-top: 3px; color: #555; display: flex; justify-content: space-between; gap: 8px; }
+.legend span { margin-right: 8px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Flowoversikt – Skøyen og Hafjell</h1>
+  <p>Aktive flows per 4. desember 2026 · flows merket «SLETT –» er utelatt</p>
+</div>
+
+<div class="cols">
+<!-- ============ SKØYEN ============ -->
+<section class="sk">
+  <h2>Skøyen (Homey Pro 2026)</h2>
+
+  <h3>Lys – døgnrytme</h3>
+  <ul>
+    <li><span class="t">06:00</span>Badelys på 40 %</li>
+    <li><span class="t">06:30</span>Morgen ukedager – lys på (entré 70 %, kjøkken 60 %, stue 50 %)</li>
+    <li><span class="t">08:00</span>Morgen helg – samme som ukedager</li>
+    <li><span class="t">09:00</span>Alle lys av ukedager (huset tomt)</li>
+    <li><span class="t">dag</span>Kjøkkenskap i helgen etter skydekke (50 % / 20 %)</li>
+    <li><span class="t">sol−30</span>Skumring – alt lys på (kjøkken DL 1–2 90 %, stue 60–70 %)</li>
+    <li><span class="t">20:00</span>Stue dempet 50 %</li>
+    <li><span class="t">21:30</span>Kveldsdemping – stue 20–30 %, gang svakt</li>
+    <li><span class="t">23:00</span>Kontor av</li>
+    <li><span class="t">00:30</span>Natt – alt av, bad/gang/entré/dukkeskap 10 %</li>
+    <li class="m">Manuelt: Kjøkkenskap på · Demp kjøkkenskap · Utelys gate på/av · Stue taklys 21 (av)</li>
+  </ul>
+
+  <h3>Gardiner</h3>
+  <ul>
+    <li><span class="t">09:00</span>Gardiner stue opp</li>
+    <li><span class="t">16:00</span>Gardiner stue ned</li>
+    <li class="m">Manuelt: Gardiner stue opp/ned · Stuegardin hjørne opp</li>
+  </ul>
+
+  <h3>Spond og opplesning</h3>
+  <div class="chain"><b>07:45</b> Spond – morgen <span class="arr">→</span> Spond-appen lager oppsummering <span class="arr">→</span> <span class="var">Spond: dagens oppsummering</span> <span class="arr">→</span> <b>Spond – les opp på Kjøkken og Bad</b></div>
+  <div class="chain"><b>Les opp Spond</b> (Kjør-knapp) <span class="arr">→</span> samme kjede som over</div>
+  <div class="chain">Arrangement om 2 t <span class="arr">→</span> <span class="var">Spond: siste påminnelse</span> <span class="arr">→</span> les opp Kjøkken + Bad (07–21) · Spond: påminnelse 2 t før · Spond: nytt arrangement</div>
+  <ul>
+    <li><span class="t">07:00</span>NRK P1 på Sonos Bad · <span class="t">08:00</span>Lyd kl 8</li>
+    <li><span class="t">20:00</span>Søppelhenting i morgen – opplesning og varsel</li>
+    <li class="m">Skru av Sonos · Lyd – noen ringer på · Beam: Fotball / Vanlig TV · Filmkveld / slutt · Test: Sonos Kjøkken leser opp</li>
+  </ul>
+
+  <h3>Sikkerhet, vann og luft</h3>
+  <div class="chain">Vaskerom lekkasje / vannlekkasje <span class="arr">→</span> steng hovedkran (Abra) <span class="arr">→</span> varsel</div>
+  <ul>
+    <li>Abra: lekkasje · ventilfeil · generell alarm · sabotasje · hovedkran stengt / åpnet</li>
+    <li>Ytterdør: logg hvem som låser opp <span class="m">(avansert)</span> → tidslinje</li>
+    <li>Garasje røyksensor · røykvarsler garasje batteri · Lynnedslag</li>
+    <li>Høyt radonnivå · Radon over 100 – maks ett varsel per døgn <span class="m">(avansert)</span></li>
+  </ul>
+
+  <h3>Port, garasje og bil</h3>
+  <div class="chain">Deco: Ståle kommer hjem (Wi-Fi) / Taycan på vei hjem <span class="arr">→</span> Åpne villaport når Ståle kommer hjem</div>
+  <ul>
+    <li>Åpne port · Villaport · Port · Garasjeport toggle · Sjekk garasjeport hver ½ t · Garasje av/på</li>
+    <li>Garasje- og villaport-sensor lavt batteri</li>
+  </ul>
+
+  <h3>Strøm, nett og drift</h3>
+  <ul>
+    <li><span class="src">Pulse</span> fase 1 / fase 3 over 57 A · logg effekt hvert minutt · Strømbruk</li>
+    <li>Dashboard: status, vann, Fnugg Hafjell <span class="m">(hvert 10.–30. min)</span></li>
+    <li>Deco: internett nede / tilbake · ny enhet på nettet</li>
+    <li>Værmelding minus/plussgrader · Robot L40 / E30 sjekk kl. 19 · Vanntank Dream entré · Ingrid</li>
+  </ul>
+</section>
+
+<!-- ============ HAFJELL ============ -->
+<section class="hf">
+  <h2>Hafjell (hytta)</h2>
+
+  <h3>Hjemme / borte – styrer alt annet</h3>
+  <div class="chain"><b>Varme tilstede</b> (Kjør ved ankomst) <span class="arr">→</span> <span class="var">Hafjell: hjemme = ja</span>, Mill 21,5 °C, bad 24 °C, spa Ready</div>
+  <div class="chain"><b>Varme borte</b> (Kjør ved avreise) <span class="arr">→</span> <span class="var">Hafjell: hjemme = nei</span>, Mill 8 °C, gulvvarme av, spa 30 °C + Rest</div>
+  <ul><li>Sikring: gulvvarme av når borte · Hytte lys tilstede / borte</li></ul>
+
+  <h3>Strømpris (Happy Spot Price) – hvert 15. min</h3>
+  <div class="chain"><span class="src">Dagens 4 dyreste timer</span> <span class="arr">→</span> <b>Pris: Mill og spa av</b> (8 Mill-ovner av, spa Rest)</div>
+  <div class="chain">Ikke dyr time + under 9 kW <span class="arr">→</span> <b>Pris: Mill på igjen</b> · + <span class="var">hjemme</span> <span class="arr">→</span> <b>Pris: spa Ready</b></div>
+  <div class="chain"><span class="var">hjemme</span> + under 9 kW + ikke dyr time <span class="arr">→</span> <b>Sikring: Mill og bad på igjen</b></div>
+
+  <h3>Effektvakt – grense 10 kW</h3>
+  <div class="chain"><span class="src">Strømmåler</span> over 10 kW <span class="arr">→</span> <b>Effektvakt</b>: pause billader, gulvvarme bad av, 8 Mill av <span class="arr">→</span> under 9 kW: Mill/bad på igjen (flowene over)</div>
+
+  <h3>Billader (ca. 3 kW)</h3>
+  <div class="chain">Hvert 15. min: tilkoblet + blant 8 billigste timer neste 11 t <b>eller</b> <span class="var">Billader: lad nå</span> <span class="arr">→</span> lad · ellers <span class="arr">→</span> pause</div>
+  <div class="chain"><b>LAD NÅ</b> (Kjør-knapp) <span class="arr">→</span> <span class="var">lad nå = ja</span> i 4 t (≈12 kWh) <span class="arr">→</span> tilbake til prisstyring</div>
+
+  <h3>Spa</h3>
+  <ul>
+    <li>Filtrering i spa-panelet: <b>21:00–06:00</b> og <b>12:00–13:30</b> (billig nattstrøm)</li>
+    <li>Spa: varmer → energilogg · Spa: sirkulasjonspumpe → energilogg</li>
+    <li>Varsel: spa under 20 °C</li>
+  </ul>
+
+  <h3>Lys</h3>
+  <ul>
+    <li>Lys kveld · Natt dim · Lys natt · Natt kl. 02:00</li>
+    <li>Utelys på / av · Utelys i helgen · Juletre ute på / av</li>
+    <li>SpaBad lys på / av · Filmkveld Biljardstue / ferdig</li>
+  </ul>
+
+  <h3>Varsler og annet</h3>
+  <ul>
+    <li>Varsel: frost i stua · frost på kjøkkenet · Varsling om hyttevarme</li>
+    <li>Sjekk kjøleskap · Hafjell kjøleskap temp</li>
+    <li>Garasje åpne / lukke · Helene ta telefonen</li>
+  </ul>
+
+  <h3>Felles for begge</h3>
+  <ul>
+    <li>Spond-appen (Skøyen) og strømpris-dashboard (NO1) · Skøyen-dashboard leser enheter og strømmåler live</li>
+  </ul>
+</section>
+</div>
+
+<div class="foot">
+  <span class="legend"><span><span class="var">gul</span> = variabel / tag som binder flows sammen</span><span><span class="src">grå</span> = datakilde</span><span>→ = utløser / setter</span></span>
+  <span>Slett flows merket «SLETT –» og deretter Power Guard-appen.</span>
+</div>
+</body>
+</html>
