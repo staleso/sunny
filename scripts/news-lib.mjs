@@ -226,7 +226,10 @@ function footer(t) {
 export function renderFront(lang, all) {
     const t = T[lang];
     const list = all.filter(a => a.lang === lang);
-    const [lead, ...rest] = list;
+    // Hovedsaken skal ha bilde: velg den nyeste saken med bilde, resten beholder rekkefølgen.
+    const leadIdx = Math.max(0, list.findIndex(a => a.image));
+    const lead = list[leadIdx];
+    const rest = list.filter((_, i) => i !== leadIdx);
     const side = rest.slice(0, 2);
     const latest = rest.slice(2, 14);
     const today = new Date().toISOString().slice(0, 10);
