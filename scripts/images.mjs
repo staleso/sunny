@@ -9,7 +9,7 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 const UA = 'ElbilvalgBot/1.0 (https://elbilvalg.no; kontakt@elbilvalg.no)';
 const IMG_DIR = path.join(ROOT, 'img', 'news');
 const OK_LICENSE = /^(cc0|cc by(-sa)? \d(\.\d)?|cc-by(-sa)?-\d(\.\d)?|public domain|pd\b)/i;
-const BAD_TITLE = /(interior|interieur|innenraum|cockpit|dashboard|logo|emblem|badge|wheel|felge|engine|motor\b|detail|seat|steering|rear\b|heck|map|diagram|\.svg|(?<!lade)stasjon|(?<!charging[ _])station|metro|subway|t-bane|tunnelbane|ship|ferry|ferje|ferge|boat|båt)/i;
+const BAD_TITLE = /(interior|interieur|innenraum|cockpit|dashboard|logo|emblem|badge|wheel|felge|engine|motor\b|detail|seat|steering|rear\b|heck|map|diagram|\.svg|(?<!lade)stasjon|(?<!charging[ _])station|metro|subway|t-bane|tunnelbane|ship|ferry|ferje|ferge|boat|båt|charger|charging|ladeboks|ladestolpe|ladepunkt|ladestasjon|wallbox|plug|socket|kontakt)/i;
 
 function stripHtml(s = '') {
     return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -52,7 +52,7 @@ export function isRelevant(title, query) {
 }
 
 // Bilder eldre enn dette (fotodato eller årstall i filnavnet) brukes ikke – vi vil ha nye, aktuelle bilder.
-export const MIN_PHOTO_YEAR = new Date().getFullYear() - 4;
+export const MIN_PHOTO_YEAR = 2025;
 
 export function photoYear(title, meta = {}) {
     const dt = stripHtml(meta.DateTimeOriginal?.value || '');
@@ -61,6 +61,13 @@ export function photoYear(title, meta = {}) {
     const fromTitle = title.match(/(?:^|[^\d])((?:19|20)\d\d)(?:[^\d]|$)/);
     return fromTitle ? Number(fromTitle[1]) : null;
 }
+
+const BRANDS = /\b(audi|bmw|byd|changan|cupra|dacia|deepal|dongfeng|fiat|ford|gac|aion|hyundai|ioniq|jaecoo|jaguar|kia|lexus|lotus|mercedes|mg|mini|nio|nissan|omoda|opel|peugeot|polestar|porsche|renault|skoda|škoda|smart|tesla|toyota|volkswagen|vw|volvo|xpeng|zeekr|bentley|rolls|leapmotor|xiaomi)\b/i;
+const PLACE = /\b(building|parliament|storting\w*|ministry|bygning|city hall|rådhus|headquarters|factory|fabrikk|plant)\b/i;
+// Kinesiske bilmerker brukes ikke i bilder (redaksjonelt valg).
+const CHINESE = /\b(byd|changan|deepal|dongfeng|gac|aion|jaecoo|omoda|chery|mg|nio|xpeng|zeekr|leapmotor|xiaomi|geely|lynk|smart|hongqi|voyah|avatr|great wall|ora|wey|maxus|li auto|seres)\b/i;
+export function isChineseBrand(q) { return CHINESE.test(q); }
+export function isPlaceQuery(q) { return PLACE.test(q) && !BRANDS.test(q); }
 
 function score(p, year) {
     const ii = p.imageinfo[0];
@@ -86,9 +93,11 @@ function pick(pages, query = '') {
         const license = stripHtml(m.LicenseShortName?.value);
         if (!OK_LICENSE.test(license)) continue;
         if (BAD_TITLE.test(p.title)) continue;
+        if (CHINESE.test(p.title.replace(/_/g, ' '))) continue;
         if (ii.width < 1200 || ii.width / ii.height < 1.3 || ii.width / ii.height > 2.2) continue;
         const year = photoYear(p.title, m);
-        if (year && year < MIN_PHOTO_YEAR) continue;                 // for gammelt bilde
+        // Biler (og alt som ikke er en bygning/et sted): må være fotografert i 2025 eller senere, og året må være kjent.
+        if (!isPlaceQuery(query) && (!year || year < MIN_PHOTO_YEAR)) continue;
         candidates.push({ p, ii, m, license, year, sc: score(p, year) });
     }
     candidates.sort((x, y) => y.sc - x.sc);
@@ -110,6 +119,8 @@ function pick(pages, query = '') {
 // Finner og laster ned et bilde for søket. Returnerer metadata eller null.
 export async function findImage(query) {
     if (!query || !subjectTokens(query).length) return null; // for generelt søk – heller ingen bilde enn feil bilde
+    if (!BRANDS.test(query) && !isPlaceQuery(query)) return null; // kun konkret bilmodell eller bygning/sted
+    if (isChineseBrand(query)) return null; // ingen bilder av kinesiske biler
     const file = `${slugify(query)}.jpg`;
     const local = path.join(IMG_DIR, file);
     const metaFile = local.replace(/\.jpg$/, '.json');

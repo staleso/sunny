@@ -9,17 +9,7 @@
       "date": "2026-12-04",
       "time": "06:19",
       "ai": true,
-      "image_query": "Electric car charging snow",
-      "image": {
-        "src": "/img/news/electric-car-charging-snow.jpg",
-        "width": 1400,
-        "height": 1054,
-        "author": "shikari",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:EV_chargers_at_Cleveland_Way_car_park_in_Helmsley_-_geograph.org.uk_-_7960122.jpg",
-        "title": "EV chargers at Cleveland Way car park in Helmsley - geograph.org.uk - 7960122.jpg"
-      }
+      "image_query": ""
     },
     {
       "lang": "nb",
@@ -41,16 +31,17 @@
       "date": "2026-12-02",
       "time": "00:18",
       "ai": true,
-      "image_query": "Tesla Model Y Norway",
+      "image_query": "Tesla Model Y 2025 a",
       "image": {
-        "src": "/img/news/tesla-model-y-norway.jpg",
+        "src": "/img/news/tesla-model-y-2025-a.jpg",
         "width": 1400,
-        "height": 933,
-        "author": "Andrzej Otrębski",
+        "height": 798,
+        "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Sandvika_Tesla_Model_Y.jpg",
-        "title": "Sandvika Tesla Model Y.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_MYLE_Festival_2025_DSC_9565.jpg",
+        "title": "Tesla Model Y (2025) MYLE Festival 2025 DSC 9565.jpg",
+        "year": 2025
       }
     },
     {
@@ -136,16 +127,17 @@
       "date": "2026-11-26",
       "time": "15:44",
       "ai": true,
-      "image_query": "Tesla Model Y Norway",
+      "image_query": "Tesla Model Y 2025 b",
       "image": {
-        "src": "/img/news/tesla-model-y-norway.jpg",
+        "src": "/img/news/tesla-model-y-2025-b.jpg",
         "width": 1400,
-        "height": 933,
-        "author": "Andrzej Otrębski",
+        "height": 924,
+        "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Sandvika_Tesla_Model_Y.jpg",
-        "title": "Sandvika Tesla Model Y.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_DSC_8297.jpg",
+        "title": "Tesla Model Y (2025) DSC 8297.jpg",
+        "year": 2025
       }
     },
     {
@@ -199,16 +191,17 @@
       "date": "2026-11-23",
       "time": "16:27",
       "ai": true,
-      "image_query": "Ford E-Transit Custom",
+      "image_query": "Volkswagen ID. Buzz Cargo 2025",
       "image": {
-        "src": "/img/news/ford-e-transit-custom.jpg",
+        "src": "/img/news/volkswagen-id-buzz-cargo-2025.jpg",
         "width": 1400,
-        "height": 777,
-        "author": "Alexander-93",
+        "height": 1051,
+        "author": "Matti Blume",
         "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Ford_Transit_Custom_(2023)_1X7A1608.jpg",
-        "title": "Ford Transit Custom (2023) 1X7A1608.jpg"
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Buzz_Cargo,_Issy-les-Moulineaux_(20260719-P1270352).jpg",
+        "title": "Volkswagen ID. Buzz Cargo, Issy-les-Moulineaux (20260719-P1270352).jpg",
+        "year": 2026
       }
     },
     {
@@ -231,16 +224,17 @@
       "date": "2026-11-21",
       "time": "13:42",
       "ai": true,
-      "image_query": "Toyota bZ4X",
+      "image_query": "Volvo EX30 2025",
       "image": {
-        "src": "/img/news/toyota-bz4x.jpg",
+        "src": "/img/news/volvo-ex30-2025.jpg",
         "width": 1400,
-        "height": 816,
+        "height": 864,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Toyota_bZ4X_Automesse_Ludwigsburg_2022_1X7A5895.jpg",
-        "title": "Toyota bZ4X Automesse Ludwigsburg 2022 1X7A5895.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_DSC_2725_(cropped).jpg",
+        "title": "Volvo EX30 DSC 2725 (cropped).jpg",
+        "year": 2025
       }
     },
     {
@@ -262,16 +256,17 @@
       "date": "2026-11-20",
       "time": "13:39",
       "ai": true,
-      "image_query": "Tesla Model Y",
+      "image_query": "Tesla Model Y 2025 d",
       "image": {
-        "src": "/img/news/tesla-model-y.jpg",
+        "src": "/img/news/tesla-model-y-2025-d.jpg",
         "width": 1400,
-        "height": 757,
-        "author": "Alexander Migl",
+        "height": 1042,
+        "author": "Dllu",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg",
-        "title": "Tesla Model Y 1X7A6211.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Standard_front_view_dllu.jpg",
+        "title": "Tesla Model Y Standard front view dllu.jpg",
+        "year": 2025
       }
     },
     {
@@ -343,16 +338,17 @@
       "category": "Prisoppdatering",
       "date": "2026-05-08",
       "ai": true,
-      "image_query": "Renault 5 E-Tech",
+      "image_query": "Renault 5 2025",
       "image": {
-        "src": "/img/news/renault-5-e-tech.jpg",
+        "src": "/img/news/renault-5-2025.jpg",
         "width": 1400,
-        "height": 934,
-        "author": "Alexander-93",
+        "height": 952,
+        "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2227.jpg",
-        "title": "Renault 5 E-Tech GIMS 2024 1X7A2227.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_Auto_Zuerich_2025_DSC_3351.jpg",
+        "title": "Renault 5 E-Tech Electric Auto Zuerich 2025 DSC 3351.jpg",
+        "year": 2025
       }
     },
     {
@@ -363,16 +359,17 @@
       "category": "Price update",
       "date": "2026-05-08",
       "ai": true,
-      "image_query": "Renault 5 E-Tech",
+      "image_query": "Renault 5 2025",
       "image": {
-        "src": "/img/news/renault-5-e-tech.jpg",
+        "src": "/img/news/renault-5-2025.jpg",
         "width": 1400,
-        "height": 934,
-        "author": "Alexander-93",
+        "height": 952,
+        "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2227.jpg",
-        "title": "Renault 5 E-Tech GIMS 2024 1X7A2227.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_Auto_Zuerich_2025_DSC_3351.jpg",
+        "title": "Renault 5 E-Tech Electric Auto Zuerich 2025 DSC 3351.jpg",
+        "year": 2025
       }
     },
     {
@@ -383,16 +380,17 @@
       "category": "Bilsalg",
       "date": "2026-05-02",
       "ai": true,
-      "image_query": "Tesla Model Y",
+      "image_query": "Tesla Model Y 2025 c",
       "image": {
-        "src": "/img/news/tesla-model-y.jpg",
+        "src": "/img/news/tesla-model-y-2025-c.jpg",
         "width": 1400,
-        "height": 757,
+        "height": 936,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg",
-        "title": "Tesla Model Y 1X7A6211.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_MYLE_Festival_2025_DSC_9564.jpg",
+        "title": "Tesla Model Y (2025) MYLE Festival 2025 DSC 9564.jpg",
+        "year": 2025
       }
     },
     {
@@ -403,7 +401,18 @@
       "category": "Guide",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "electric car charging station"
+      "image_query": "Toyota bZ4X 2026",
+      "image": {
+        "src": "/img/news/toyota-bz4x-2026.jpg",
+        "width": 1400,
+        "height": 1112,
+        "author": "Husskeyy",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_bZ4X_in_Cape_Town.jpg",
+        "title": "Toyota bZ4X in Cape Town.jpg",
+        "year": 2026
+      }
     },
     {
       "lang": "nb",
@@ -413,7 +422,18 @@
       "category": "For deg som er ny",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "Hyundai Kona Electric charging"
+      "image_query": "Kia EV3 2025",
+      "image": {
+        "src": "/img/news/kia-ev3-2025.jpg",
+        "width": 1400,
+        "height": 942,
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kia_EV3_GT-Line_Automesse_Ludwigsburg_2025_DSC_2635.jpg",
+        "title": "Kia EV3 GT-Line Automesse Ludwigsburg 2025 DSC 2635.jpg",
+        "year": 2025
+      }
     },
     {
       "lang": "nb",
@@ -453,16 +473,17 @@
       "category": "Biltyper",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "Skoda Enyaq",
+      "image_query": "Skoda Elroq 2025",
       "image": {
-        "src": "/img/news/skoda-enyaq.jpg",
+        "src": "/img/news/skoda-elroq-2025.jpg",
         "width": 1400,
-        "height": 776,
+        "height": 936,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Skoda_Enyaq_Sportline_1X7A0316.jpg",
-        "title": "Skoda Enyaq Sportline 1X7A0316.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Elroq_DSC_2716.jpg",
+        "title": "Škoda Elroq DSC 2716.jpg",
+        "year": 2025
       }
     },
     {
@@ -473,7 +494,18 @@
       "category": "Guide",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "electric car charging station"
+      "image_query": "Toyota bZ4X 2026",
+      "image": {
+        "src": "/img/news/toyota-bz4x-2026.jpg",
+        "width": 1400,
+        "height": 1112,
+        "author": "Husskeyy",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_bZ4X_in_Cape_Town.jpg",
+        "title": "Toyota bZ4X in Cape Town.jpg",
+        "year": 2026
+      }
     },
     {
       "lang": "en",
@@ -483,7 +515,18 @@
       "category": "For first-time buyers",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "Hyundai Kona Electric charging"
+      "image_query": "Kia EV3 2025",
+      "image": {
+        "src": "/img/news/kia-ev3-2025.jpg",
+        "width": 1400,
+        "height": 942,
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kia_EV3_GT-Line_Automesse_Ludwigsburg_2025_DSC_2635.jpg",
+        "title": "Kia EV3 GT-Line Automesse Ludwigsburg 2025 DSC 2635.jpg",
+        "year": 2025
+      }
     },
     {
       "lang": "en",
@@ -523,16 +566,17 @@
       "category": "Body types",
       "date": "2026-04-22",
       "ai": true,
-      "image_query": "Skoda Enyaq",
+      "image_query": "Skoda Elroq 2025",
       "image": {
-        "src": "/img/news/skoda-enyaq.jpg",
+        "src": "/img/news/skoda-elroq-2025.jpg",
         "width": 1400,
-        "height": 776,
+        "height": 936,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Skoda_Enyaq_Sportline_1X7A0316.jpg",
-        "title": "Skoda Enyaq Sportline 1X7A0316.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Elroq_DSC_2716.jpg",
+        "title": "Škoda Elroq DSC 2716.jpg",
+        "year": 2025
       }
     }
   ]

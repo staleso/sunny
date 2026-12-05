@@ -41,7 +41,9 @@ før alle punktene er oppfylt.
 
 ## 7. Bilde
 - Bildet viser det saken faktisk handler om (bestemt bilmodell, sted eller institusjon).
-- Bildet er nytt og aktuelt: helst dagens generasjon av modellen, og ikke tatt før for fire år siden. Ingen bilder av eldre eller utgåtte modeller saken ikke handler om.
+- Bilder av biler skal være moderne og fotografert i 2025 eller senere – helst dagens generasjon av modellen saken handler om. Ingen eldre eller utgåtte modeller.
+- Ingen bilder av kinesiske bilmerker (f.eks. BYD, Xpeng, NIO, MG, Zeekr, Changan, Dongfeng, GAC, Jaecoo).
+- Ingen bilder av ladebokser, ladestolper, kontakter, ferger eller andre motiver uten bilen saken handler om. Bygninger (f.eks. Stortinget) kan brukes i politikksaker.
 - Finnes ikke et relevant, fritt lisensiert bilde: **ingen bilde** – aldri et tilfeldig bilde.
 - Fotograf og lisens krediteres under bildet.
 
