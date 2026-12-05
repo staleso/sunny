@@ -9,6 +9,7 @@ import fs from 'fs';
 import path from 'path';
 import { ROOT, loadArticles, saveArticles, buildAll, renderArticlePage } from './news-lib.mjs';
 import { findImage, insertHero } from './images.mjs';
+import { autoCheck } from './checklist.mjs';
 
 // Sonnet 5.5 gir god kvalitet til lav pris. Kan overstyres med NEWS_MODEL.
 const MODEL = process.env.NEWS_MODEL || 'claude-sonnet-5-5';
@@ -74,38 +75,70 @@ Regler:
 - Hold deg til sakens tema. Ikke ta med statistikk eller fakta fra andre kilder bare fordi de handler om elbil generelt.
 - Unngå bastante og vurderende påstander som «best», «raskest», «billigst», «alltid», «aldri», «rekord» eller «blant de beste i klassen», med mindre en navngitt kilde sier det – og da skal kilden nevnes («ifølge OFV …»). Produsentens tall (rekkevidde, ladetid, effekt) skal omtales som oppgitte tall («produsenten oppgir …»).`;
 
+// Sjekklisten er felles for AI-skriveren, redaktør-sjekken og manuelle rettelser.
+const CHECKLIST = fs.readFileSync(path.join(ROOT, 'REDAKSJONELL-SJEKKLISTE.md'), 'utf8');
+const SYSTEM_WITH_CHECKLIST = `${SYSTEM}\n\nFølg denne sjekklisten. Saken blir kontrollert mot den før publisering, og avvist hvis et punkt ikke er oppfylt:\n\n${CHECKLIST}`;
+
 const client = new Anthropic();
 
-async function writeArticle(publishedTitles, today) {
-    const messages = [{
-        role: 'user',
-        content: `Dagens dato er ${today}.\n\nAllerede publiserte titler (ikke gjenta disse sakene):\n${publishedTitles.map(t => `- ${t}`).join('\n')}\n\nFinn og skriv dagens sak.`,
-    }];
-
-    // Server-verktøy (websøk) kan pause en lang tur; fortsett til modellen er ferdig.
-    for (let i = 0; i < 5; i++) {
+// Kaller modellen med strukturert JSON-svar. Håndterer pause_turn fra websøk.
+async function callJSON({ system, messages, schema, search = false }) {
+    for (let i = 0; i < 6; i++) {
         const response = await client.beta.messages.create({
             model: MODEL,
             max_tokens: 16000,
             betas: ['server-side-fallback-2026-07-01'],
             fallbacks: 'default',
-            system: SYSTEM,
-            output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-            tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 5, user_location: { type: 'approximate', country: 'NO' } }],
+            system,
+            output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
+            ...(search ? { tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 6, user_location: { type: 'approximate', country: 'NO' } }] } : {}),
             messages,
         });
-
         if (response.stop_reason === 'pause_turn') {
             messages.push({ role: 'assistant', content: response.content });
             continue;
         }
         if (response.stop_reason === 'refusal') throw new Error(`Modellen avslo: ${response.stop_details?.category ?? 'ukjent'}`);
         if (response.stop_reason === 'max_tokens') throw new Error('Svaret ble avkuttet (max_tokens)');
-
         const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('');
         return JSON.parse(text);
     }
     throw new Error('Modellen ble ikke ferdig etter flere pauser');
+}
+
+async function writeArticle(publishedTitles, today) {
+    return callJSON({
+        system: SYSTEM_WITH_CHECKLIST, schema: SCHEMA, search: true,
+        messages: [{ role: 'user', content: `Dagens dato er ${today}.\n\nAllerede publiserte titler (ikke gjenta disse sakene):\n${publishedTitles.map(t => `- ${t}`).join('\n')}\n\nFinn og skriv dagens sak.` }],
+    });
+}
+
+// ---------- Sjekkliste: redaktør-gjennomgang ----------
+const REVIEW_SCHEMA = {
+    type: 'object', additionalProperties: false, required: ['pass', 'problems'],
+    properties: {
+        pass: { type: 'boolean' },
+        problems: { type: 'array', items: { type: 'string' }, description: 'Konkrete brudd på sjekklisten, med punktnummer. Tom liste hvis saken består.' },
+    },
+};
+async function reviewArticle(a) {
+    return callJSON({
+        system: `Du er vaktsjef i Elbilvalg.no og kontrollerer AI-skrevne saker før publisering. Vurder saken strengt mot sjekklisten under. Sett pass=false hvis ett eller flere punkter ikke er oppfylt, og list konkrete problemer med punktnummer. Vurder spesielt: er hovedkilden primærkilden, er undersøkelser navngitt (eller sagt at det er ukjent), holder saken seg til temaet, og passer bildesøket til sakens motiv?\n\n${CHECKLIST}`,
+        schema: REVIEW_SCHEMA,
+        messages: [{ role: 'user', content: `Kontroller denne saken (JSON):\n\n${JSON.stringify(a, null, 2)}` }],
+    });
+}
+async function reviseArticle(a, problems) {
+    return callJSON({
+        system: SYSTEM_WITH_CHECKLIST, schema: SCHEMA, search: true,
+        messages: [{ role: 'user', content: `Saken under ble ikke godkjent av vaktsjefen. Rett alle problemene (søk opp primærkilder ved behov) og returner hele saken på nytt i samme format. Klarer du ikke å oppfylle et punkt, skriv det åpent i saken.\n\nProblemer:\n${problems.map(p => `- ${p}`).join('\n')}\n\nSaken:\n${JSON.stringify(a, null, 2)}` }],
+    });
+}
+async function checklistGate(a) {
+    let problems = autoCheck(a);
+    const review = await reviewArticle(a);
+    if (!review.pass) problems = problems.concat(review.problems);
+    return problems;
 }
 
 function validate(a) {
@@ -143,8 +176,20 @@ try {
     for (let i = 0; i < PER_RUN; i++) {
         const published = articles.filter(a => a.lang === 'nb').slice(0, 60).map(a => a.title);
         console.log(`Skriver sak ${i + 1}/${PER_RUN} …`);
-        const a = await writeArticle(published, today);
+        let a = await writeArticle(published, today);
         validate(a);
+        let problems = await checklistGate(a);
+        if (problems.length) {
+            console.log(`Sjekklisten fant ${problems.length} problem(er), ber om retting:\n- ${problems.join('\n- ')}`);
+            a = await reviseArticle(a, problems);
+            validate(a);
+            problems = await checklistGate(a);
+        }
+        if (problems.length) {
+            console.log(`✗ Saken publiseres ikke – oppfyller ikke sjekklisten:\n- ${problems.join('\n- ')}`);
+            continue;
+        }
+        console.log('✓ Saken består sjekklisten');
         const slug = uniqueSlug(a.slug, today);
 
         const html = renderArticlePage({
