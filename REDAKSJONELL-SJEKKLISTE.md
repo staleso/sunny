@@ -41,6 +41,7 @@ før alle punktene er oppfylt.
 
 ## 7. Bilde
 - Bildet viser det saken faktisk handler om (bestemt bilmodell, sted eller institusjon).
+- Bildet er nytt og aktuelt: helst dagens generasjon av modellen, og ikke tatt før for fire år siden. Ingen bilder av eldre eller utgåtte modeller saken ikke handler om.
 - Finnes ikke et relevant, fritt lisensiert bilde: **ingen bilde** – aldri et tilfeldig bilde.
 - Fotograf og lisens krediteres under bildet.
 

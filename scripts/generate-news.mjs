@@ -28,7 +28,7 @@ const SCHEMA = {
         ingress: { type: 'string', description: 'Ingress på 1–2 setninger, maks 260 tegn.' },
         meta_description: { type: 'string', description: 'SEO-beskrivelse, maks 160 tegn.' },
         category: { type: 'string', enum: CATEGORIES },
-        image_query: { type: 'string', description: 'Kort engelsk søk etter et bilde på Wikimedia Commons av det saken faktisk handler om: en bestemt bilmodell (f.eks. "Volkswagen ID.4"), et bestemt sted eller en institusjon (f.eks. "Storting building"). Bruk tom streng hvis saken ikke har et konkret motiv – da får saken ikke bilde. Aldri generelle søk som «electric car Norway».' },
+        image_query: { type: 'string', description: 'Kort engelsk søk etter et bilde på Wikimedia Commons av det saken faktisk handler om: helst dagens generasjon av den bilmodellen saken handler mest om (f.eks. "Volkswagen ID.4 2025"), ellers et bestemt sted eller en institusjon (f.eks. "Storting building"). Handler saken om markedet generelt, velg den nyeste modellen saken nevner. Bruk tom streng hvis saken ikke har et konkret motiv – da får saken ikke bilde. Aldri generelle søk som «electric car Norway», og aldri eldre modeller saken ikke handler om.' },
         sections: {
             type: 'array',
             description: '3–5 seksjoner med mellomtittel og 1–4 avsnitt ren tekst (ingen HTML/markdown).',

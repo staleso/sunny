@@ -51,8 +51,31 @@ export function isRelevant(title, query) {
     return tokens.some(t => name.includes(t.slice(0, 5)));
 }
 
+// Bilder eldre enn dette (fotodato eller årstall i filnavnet) brukes ikke – vi vil ha nye, aktuelle bilder.
+export const MIN_PHOTO_YEAR = new Date().getFullYear() - 4;
+
+export function photoYear(title, meta = {}) {
+    const dt = stripHtml(meta.DateTimeOriginal?.value || '');
+    const fromDate = dt.match(/\b(19|20)\d\d\b/);
+    if (fromDate) return Number(fromDate[0]);
+    const fromTitle = title.match(/(?:^|[^\d])((?:19|20)\d\d)(?:[^\d]|$)/);
+    return fromTitle ? Number(fromTitle[1]) : null;
+}
+
+function score(p, year) {
+    const ii = p.imageinfo[0];
+    const cats = stripHtml(ii.extmetadata?.Categories?.value || '');
+    let sc = 0;
+    if (/Featured pictures|Quality images|Valued images/i.test(cats)) sc += 40;
+    if (year) sc += (year - MIN_PHOTO_YEAR) * 8; else sc -= 15;   // ukjent alder trekker ned
+    sc += Math.min(ii.width, 4000) / 400;                          // større original = bedre kvalitet
+    sc -= p.index * 0.5;                                           // søketreffets relevans
+    return sc;
+}
+
 function pick(pages, query = '') {
     const must = modelTokens(query);
+    const candidates = [];
     for (const p of pages) {
         const name = p.title.toLowerCase().replace(/_/g, ' ');
         if (must.some(t => !name.includes(t))) continue;
@@ -64,18 +87,24 @@ function pick(pages, query = '') {
         if (!OK_LICENSE.test(license)) continue;
         if (BAD_TITLE.test(p.title)) continue;
         if (ii.width < 1200 || ii.width / ii.height < 1.3 || ii.width / ii.height > 2.2) continue;
-        return {
-            remote: ii.thumburl || ii.url,
-            width: ii.thumbwidth || ii.width,
-            height: ii.thumbheight || ii.height,
-            author: stripHtml(m.Artist?.value) || 'Ukjent',
-            license,
-            licenseUrl: m.LicenseUrl?.value || '',
-            source: ii.descriptionurl,
-            title: p.title.replace(/^File:/, ''),
-        };
+        const year = photoYear(p.title, m);
+        if (year && year < MIN_PHOTO_YEAR) continue;                 // for gammelt bilde
+        candidates.push({ p, ii, m, license, year, sc: score(p, year) });
     }
-    return null;
+    candidates.sort((x, y) => y.sc - x.sc);
+    const best = candidates[0];
+    if (!best) return null;
+    return {
+        remote: best.ii.thumburl || best.ii.url,
+        width: best.ii.thumbwidth || best.ii.width,
+        height: best.ii.thumbheight || best.ii.height,
+        author: stripHtml(best.m.Artist?.value) || 'Ukjent',
+        license: best.license,
+        licenseUrl: best.m.LicenseUrl?.value || '',
+        source: best.ii.descriptionurl,
+        title: best.p.title.replace(/^File:/, ''),
+        year: best.year,
+    };
 }
 
 // Finner og laster ned et bilde for søket. Returnerer metadata eller null.
@@ -97,7 +126,7 @@ export async function findImage(query) {
     fs.writeFileSync(local, Buffer.from(await res.arrayBuffer()));
     const meta = {
         src: `/img/news/${file}`, width: hit.width, height: hit.height,
-        author: hit.author, license: hit.license, licenseUrl: hit.licenseUrl, source: hit.source, title: hit.title,
+        author: hit.author, license: hit.license, licenseUrl: hit.licenseUrl, source: hit.source, title: hit.title, year: hit.year || null,
     };
     fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n');
     return meta;
