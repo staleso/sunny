@@ -64,16 +64,17 @@
       "date": "2026-11-30",
       "time": "17:24",
       "ai": true,
-      "image_query": "BYD Atto 3 Norway",
+      "image_query": "Toyota bZ4X 2025",
       "image": {
-        "src": "/img/news/byd-atto-3-norway.jpg",
+        "src": "/img/news/toyota-bz4x-2025.jpg",
         "width": 1400,
-        "height": 934,
-        "author": "Alexander Migl",
+        "height": 806,
+        "author": "RL GNZLZ",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6495.jpg",
-        "title": "BYD Atto 3 1X7A6495.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_bZ4X_2025.jpg",
+        "title": "Toyota bZ4X 2025.jpg",
+        "year": 2026
       }
     },
     {
@@ -85,16 +86,17 @@
       "date": "2026-11-29",
       "time": "14:31",
       "ai": true,
-      "image_query": "Storting building",
+      "image_query": "Stortinget lion flags",
       "image": {
-        "src": "/img/news/storting-oslo.jpg",
+        "src": "/img/news/stortinget-lion-flags.jpg",
         "width": 1400,
-        "height": 650,
-        "author": "Christian David",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
-        "title": "Storting building.jpg"
+        "height": 933,
+        "author": "Magnus Fröderberg",
+        "license": "CC BY 2.5 dk",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/dk/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Stortinget_i_Oslo_vid_Nordiska_Radets_session.jpg",
+        "title": "Stortinget i Oslo vid Nordiska Radets session.jpg",
+        "year": 2007
       }
     },
     {
@@ -149,16 +151,17 @@
       "date": "2026-11-25",
       "time": "16:00",
       "ai": true,
-      "image_query": "Storting building",
+      "image_query": "Stortinget front",
       "image": {
-        "src": "/img/news/storting-oslo.jpg",
+        "src": "/img/news/stortinget-front.jpg",
         "width": 1400,
-        "height": 650,
-        "author": "Christian David",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
-        "title": "Storting building.jpg"
+        "height": 937,
+        "author": "Leonhard Lenz",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Stortinget_Oslo_2022-08-17_05.jpg",
+        "title": "Stortinget Oslo 2022-08-17 05.jpg",
+        "year": 2022
       }
     },
     {
@@ -298,16 +301,17 @@
       "category": "Bilsalg",
       "date": "2026-05-15",
       "ai": true,
-      "image_query": "Volkswagen ID.4",
+      "image_query": "Volkswagen ID.3 2025",
       "image": {
-        "src": "/img/news/volkswagen-id-4.jpg",
+        "src": "/img/news/volkswagen-id-3-2025.jpg",
         "width": 1400,
-        "height": 798,
+        "height": 806,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_GTX_1X7A0301.jpg",
-        "title": "Volkswagen ID.4 GTX 1X7A0301.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_GTX_DSC_9291.jpg",
+        "title": "Volkswagen ID.3 GTX DSC 9291.jpg",
+        "year": 2025
       }
     },
     {
@@ -318,16 +322,17 @@
       "category": "Car sales",
       "date": "2026-05-15",
       "ai": true,
-      "image_query": "Volkswagen ID.4",
+      "image_query": "Volkswagen ID.3 2025",
       "image": {
-        "src": "/img/news/volkswagen-id-4.jpg",
+        "src": "/img/news/volkswagen-id-3-2025.jpg",
         "width": 1400,
-        "height": 798,
+        "height": 806,
         "author": "Alexander Migl",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_GTX_1X7A0301.jpg",
-        "title": "Volkswagen ID.4 GTX 1X7A0301.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_GTX_DSC_9291.jpg",
+        "title": "Volkswagen ID.3 GTX DSC 9291.jpg",
+        "year": 2025
       }
     },
     {
