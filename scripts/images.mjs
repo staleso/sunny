@@ -9,7 +9,7 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 const UA = 'ElbilvalgBot/1.0 (https://elbilvalg.no; kontakt@elbilvalg.no)';
 const IMG_DIR = path.join(ROOT, 'img', 'news');
 const OK_LICENSE = /^(cc0|cc by(-sa)? \d(\.\d)?|cc-by(-sa)?-\d(\.\d)?|public domain|pd\b)/i;
-const BAD_TITLE = /(interior|interieur|innenraum|cockpit|dashboard|logo|emblem|badge|wheel|felge|engine|motor\b|detail|seat|steering|rear\b|heck|map|diagram|\.svg)/i;
+const BAD_TITLE = /(interior|interieur|innenraum|cockpit|dashboard|logo|emblem|badge|wheel|felge|engine|motor\b|detail|seat|steering|rear\b|heck|map|diagram|\.svg|(?<!lade)stasjon|(?<!charging[ _])station|metro|subway|t-bane|tunnelbane|ship|ferry|ferje|ferge|boat|båt)/i;
 
 function stripHtml(s = '') {
     return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -37,11 +37,26 @@ function modelTokens(query) {
     return query.toLowerCase().split(/\s+/).filter(t => /\d/.test(t) && !/^(19|20)\d\d$/.test(t));
 }
 
+// Generelle ord som ikke sier noe om motivet. Et søk som bare består av slike ord gir ikke bilde.
+const GENERIC = new Set(['electric', 'car', 'cars', 'ev', 'evs', 'vehicle', 'vehicles', 'norway', 'norwegian', 'oslo', 'owner', 'owners',
+    'europe', 'european', 'new', 'the', 'and', 'of', 'in', 'for', 'a', 'elbil', 'bil', 'norge']);
+function subjectTokens(query) {
+    return query.toLowerCase().split(/[^a-z0-9æøå.]+/).filter(t => t.length > 2 && !GENERIC.has(t));
+}
+// Krever at minst ett konkret ord fra søket (ordstamme, 5 tegn) står i filnavnet.
+export function isRelevant(title, query) {
+    const tokens = subjectTokens(query);
+    if (!tokens.length) return false;
+    const name = title.toLowerCase().replace(/_/g, ' ');
+    return tokens.some(t => name.includes(t.slice(0, 5)));
+}
+
 function pick(pages, query = '') {
     const must = modelTokens(query);
     for (const p of pages) {
         const name = p.title.toLowerCase().replace(/_/g, ' ');
         if (must.some(t => !name.includes(t))) continue;
+        if (!isRelevant(p.title, query)) continue;
         const ii = p.imageinfo?.[0];
         if (!ii || !/jpeg|png|webp/.test(ii.mime)) continue;
         const m = ii.extmetadata || {};
@@ -65,6 +80,7 @@ function pick(pages, query = '') {
 
 // Finner og laster ned et bilde for søket. Returnerer metadata eller null.
 export async function findImage(query) {
+    if (!query || !subjectTokens(query).length) return null; // for generelt søk – heller ingen bilde enn feil bilde
     const file = `${slugify(query)}.jpg`;
     const local = path.join(IMG_DIR, file);
     const metaFile = local.replace(/\.jpg$/, '.json');

@@ -27,7 +27,7 @@ const SCHEMA = {
         ingress: { type: 'string', description: 'Ingress på 1–2 setninger, maks 260 tegn.' },
         meta_description: { type: 'string', description: 'SEO-beskrivelse, maks 160 tegn.' },
         category: { type: 'string', enum: CATEGORIES },
-        image_query: { type: 'string', description: 'Kort engelsk søk etter et bilde på Wikimedia Commons som passer saken, helst merke og modell (f.eks. "Volkswagen ID.4" eller "Tesla Supercharger"). Maks 4 ord.' },
+        image_query: { type: 'string', description: 'Kort engelsk søk etter et bilde på Wikimedia Commons av det saken faktisk handler om: en bestemt bilmodell (f.eks. "Volkswagen ID.4"), et bestemt sted eller en institusjon (f.eks. "Storting building"). Bruk tom streng hvis saken ikke har et konkret motiv – da får saken ikke bilde. Aldri generelle søk som «electric car Norway».' },
         sections: {
             type: 'array',
             description: '3–5 seksjoner med mellomtittel og 1–4 avsnitt ren tekst (ingen HTML/markdown).',
@@ -69,6 +69,9 @@ Regler:
 - Skill tydelig mellom vedtatte regler og forslag. Forslag skal omtales som forslag («regjeringen har foreslått …», «hvis forslaget vedtas …»), aldri som noe som skjer.
 - Oppgi ikke eksakte bilpriser som fakta. Bruk «fra-pris ifølge importøren» med kilde, og nevn at priser kan endres.
 - Ikke gi råd som kan oppfattes som garanterte besparelser; bruk «kan» og forklar forutsetningene.
+- Gå til primærkilden. Handler saken om en undersøkelse, rapport, uttalelse eller statistikk, skal du finne og lenke til originalen (organisasjonens egen side, rapporten eller pressemeldingen), ikke bare en annen avis som omtaler den.
+- Navngi undersøkelser: hvem som står bak, når den kom, hvor mange som svarte, hvem som ble spurt og hva spørsmålet var. Finner du ikke disse opplysningene, skal du skrive tydelig at de ikke er kjent, ikke utelate det.
+- Hold deg til sakens tema. Ikke ta med statistikk eller fakta fra andre kilder bare fordi de handler om elbil generelt.
 - Unngå bastante og vurderende påstander som «best», «raskest», «billigst», «alltid», «aldri», «rekord» eller «blant de beste i klassen», med mindre en navngitt kilde sier det – og da skal kilden nevnes («ifølge OFV …»). Produsentens tall (rekkevidde, ladetid, effekt) skal omtales som oppgitte tall («produsenten oppgir …»).`;
 
 const client = new Anthropic();

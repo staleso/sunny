@@ -3,8 +3,8 @@
     {
       "lang": "nb",
       "url": "/vinterlading-elbil-hva-du-bor-vite.html",
-      "title": "Vinterlading av elbil: Slik kan du forberede deg på kulden",
-      "ingress": "Når temperaturen faller, påvirker kulden både rekkevidde og lading. Her er hva en elbilkjøper bør ta hensyn til før vinteren, og hvorfor produsentenes tall bare er en pekepinn.",
+      "title": "Vinterlading av elbil: Dette anbefaler NAF og Elbilforeningen",
+      "ingress": "Kulde gir kortere rekkevidde og kan gjøre hurtiglading tregere. NAF og Elbilforeningen trekker fram forvarming av batteriet som det viktigste grepet. Her er rådene og hva de betyr i praksis.",
       "category": "Guide",
       "date": "2026-12-04",
       "time": "06:19",
@@ -24,23 +24,13 @@
     {
       "lang": "nb",
       "url": "/elbilforeningen-utfordrer-undersokelse-om-at-flere-elbileiere-angrer.html",
-      "title": "Elbilforeningen utfordrer undersøkelse om at flere elbileiere angrer",
-      "ingress": "Norsk elbilforening setter egne tall mot en undersøkelse som tyder på at flere elbileiere angrer. Foreningen viser til sin GEVA-undersøkelse, der 94 prosent sier at de ville valgt elbil igjen.",
+      "title": "Angrer elbileiere? To undersøkelser gir svært ulike svar",
+      "ingress": "En internasjonal undersøkelse omtalt av TV 2 Broom viser at flere elbileiere vil velge noe annet neste gang. Elbilforeningen svarer med sin GEVA-undersøkelse blant egne medlemmer, der 94 prosent sier de ville valgt elbil igjen. Forskjellen henger trolig sammen med hvem som er spurt.",
       "category": "Nyheter",
       "date": "2026-12-03",
       "time": "05:34",
       "ai": true,
-      "image_query": "Norwegian electric car owner",
-      "image": {
-        "src": "/img/news/norwegian-electric-car-owner.jpg",
-        "width": 1400,
-        "height": 933,
-        "author": "Thomas Dahlstrøm Nielsen",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bast%C3%B8_Electric_(ship,_2020)_arriving_in_Horten.jpg",
-        "title": "Bastø Electric (ship, 2020) arriving in Horten.jpg"
-      }
+      "image_query": ""
     },
     {
       "lang": "nb",
@@ -114,16 +104,16 @@
       "date": "2026-11-29",
       "time": "14:31",
       "ai": true,
-      "image_query": "Electric car Norway",
+      "image_query": "Storting building",
       "image": {
-        "src": "/img/news/electric-car-norway.jpg",
+        "src": "/img/news/storting-oslo.jpg",
         "width": 1400,
-        "height": 933,
-        "author": "Øyvind Holmstad",
+        "height": 650,
+        "author": "Christian David",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Ohio_electric_car_at_Gj%C3%B8vik_G%C3%A5rd_Norway_3.JPG",
-        "title": "Ohio electric car at Gjøvik Gård Norway 3.JPG"
+        "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
+        "title": "Storting building.jpg"
       }
     },
     {
@@ -145,27 +135,6 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
         "title": "Storting building.jpg"
-      }
-    },
-    {
-      "lang": "nb",
-      "url": "/elbilen-se-dacia-sandero-elbil-og-xiaomi-testing.html",
-      "title": "Dacia Sandero som elbil og Xiaomi-testing i Sverige: hva vet vi så langt?",
-      "ingress": "Svenske Elbilen melder at en elektrisk Dacia Sandero er på vei, og at Xiaomi tester egne elbiler i Sverige. Saken er foreløpig basert på overskrifter, ikke detaljer.",
-      "category": "Nye modeller",
-      "date": "2026-11-27",
-      "time": "15:33",
-      "ai": true,
-      "image_query": "Dacia Sandero",
-      "image": {
-        "src": "/img/news/dacia-sandero.jpg",
-        "width": 1400,
-        "height": 882,
-        "author": "Alexander Migl",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Dacia_Sandero_III_1X7A0329.jpg",
-        "title": "Dacia Sandero III 1X7A0329.jpg"
       }
     },
     {
@@ -198,16 +167,16 @@
       "date": "2026-11-25",
       "time": "16:00",
       "ai": true,
-      "image_query": "Norwegian electric car",
+      "image_query": "Storting building",
       "image": {
-        "src": "/img/news/norwegian-electric-car.jpg",
+        "src": "/img/news/storting-oslo.jpg",
         "width": 1400,
-        "height": 1050,
-        "author": "Detectandpreserve",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Pure_Mobility_Buddy_Gen6_000_2010-0000_frontleft_2011-04-09_A.jpg",
-        "title": "Pure Mobility Buddy Gen6 000 2010-0000 frontleft 2011-04-09 A.jpg"
+        "height": 650,
+        "author": "Christian David",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
+        "title": "Storting building.jpg"
       }
     },
     {
@@ -219,16 +188,16 @@
       "date": "2026-11-24",
       "time": "01:02",
       "ai": true,
-      "image_query": "Stortinget Oslo",
+      "image_query": "Storting building",
       "image": {
-        "src": "/img/news/stortinget-oslo.jpg",
+        "src": "/img/news/storting-oslo.jpg",
         "width": 1400,
-        "height": 937,
-        "author": "Maxxii",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Stortinget_stasjon_1.JPG",
-        "title": "Stortinget stasjon 1.JPG"
+        "height": 650,
+        "author": "Christian David",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
+        "title": "Storting building.jpg"
       }
     },
     {
