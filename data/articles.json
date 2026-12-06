@@ -2,6 +2,17 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/polestar-2-produksjonen-avsluttet-norge.html",
+      "title": "Polestar 2 er ute av produksjon – kan ikke lenger bestilles fra fabrikk i Norge",
+      "ingress": "Produksjonen av Polestar 2 er avsluttet, og ifølge norske medier kan modellen ikke lenger fabrikkbestilles i Norge. Polestars egen kunngjøring har vi ikke funnet.",
+      "category": "Nyheter",
+      "date": "2026-12-06",
+      "time": "17:51",
+      "ai": true,
+      "image_query": ""
+    },
+    {
+      "lang": "nb",
       "url": "/vinterlading-elbil-hva-du-bor-vite.html",
       "title": "Vinterlading av elbil: Dette anbefaler NAF og Elbilforeningen",
       "ingress": "Kulde gir kortere rekkevidde og kan gjøre hurtiglading tregere. NAF og Elbilforeningen trekker fram forvarming av batteriet som det viktigste grepet. Her er rådene og hva de betyr i praksis.",
