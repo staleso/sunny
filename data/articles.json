@@ -2,6 +2,17 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/statens-vegvesen-venter-fortsatt-paa-tesla-fsd-data.html",
+      "title": "Statens vegvesen venter fortsatt på hendelsesdata fra Tesla om FSD",
+      "ingress": "Statens vegvesen sier de ikke har mottatt hendelsesrapportering fra Tesla om kjøring i Norge med FSD, som Tesla nå kaller Assistert Kjøring. Det går fram av etatens egen side og av en sak i ITavisen 4. desember.",
+      "category": "Nyheter",
+      "date": "2026-12-12",
+      "time": "06:46",
+      "ai": true,
+      "image_query": ""
+    },
+    {
+      "lang": "nb",
       "url": "/ssb-elbiler-og-hybrider-kutter-norske-klimagassutslipp-8-prosent.html",
       "title": "SSB: Uten elbiler, hybrider og biodrivstoff ville utslippene vært 8 prosent høyere",
       "ingress": "SSB har regnet på hva som hadde skjedd med Norges utslipp i 2025 hvis elbiler, hybrider og biodrivstoff var erstattet med fossile alternativer. Det er et regnestykke, ikke en måling.",
