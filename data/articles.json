@@ -2,6 +2,17 @@
   "articles": [
     {
       "lang": "nb",
+      "url": "/lucid-gravity-1002-km-en-lading-guinness.html",
+      "title": "Lucid Gravity oppgis å ha kjørt 1002 km på én lading i Guinness-rekordforsøk",
+      "ingress": "Lucid melder at Gravity Grand Touring har satt en Guinness-tittel for lengste tur på én lading for en elektrisk SUV. Kjøringen foregikk i Frankrike med en gjennomsnittsfart på 38,5 km/t.",
+      "category": "Nyheter",
+      "date": "2026-12-13",
+      "time": "05:23",
+      "ai": true,
+      "image_query": "Lucid Gravity 2025"
+    },
+    {
+      "lang": "nb",
       "url": "/statens-vegvesen-venter-fortsatt-paa-tesla-fsd-data.html",
       "title": "Statens vegvesen venter fortsatt på hendelsesdata fra Tesla om FSD",
       "ingress": "Statens vegvesen sier de ikke har mottatt hendelsesrapportering fra Tesla om kjøring i Norge med FSD, som Tesla nå kaller Assistert Kjøring. Det går fram av etatens egen side og av en sak i ITavisen 4. desember.",
